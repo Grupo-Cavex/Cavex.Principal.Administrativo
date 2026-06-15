@@ -1,0 +1,41 @@
+@model Cavex.Principal.Models.EmpCatAreaLaboral.EmpCatAreaLaboralEditDto
+
+@{
+    ViewData["Title"] = "Editar area laboral";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Editar area laboral</h1>
+        <p class="text-muted mb-0">Actualizacion enviada como RequestWrapper&lt;EmpCatAreaLaboral&gt;.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-cavex">Volver</a>
+</div>
+
+<form asp-action="Edit" method="post" class="quote-form">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="cavex-card form-section-card">
+        <h3 class="form-section-title">Datos del area laboral</h3>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="StrValor" class="form-label"></label>
+                <input asp-for="StrValor" class="form-control" autocomplete="off" />
+                <span asp-validation-for="StrValor" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="StrDescripcion" class="form-label"></label>
+                <input asp-for="StrDescripcion" class="form-control" autocomplete="off" />
+                <span asp-validation-for="StrDescripcion" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="form-action-bar mt-4">
+        <a asp-action="Index" class="btn btn-outline-cavex">Cancelar</a>
+        <button type="submit" class="btn btn-cavex">Guardar cambios</button>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
